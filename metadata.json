@@ -1,0 +1,9 @@
+{
+  "uuid": "auto-app-launcher@local",
+  "name": "Auto App Launcher",
+  "description": "Save sets of apps with their monitor, workspace and window position (e.g. Gaming: Steam on the main screen, Discord and a browser on the second) and launch them all at once from Quick Settings. Launchers can be captured from your current windows or built in the settings.",
+  "shell-version": ["47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.auto-app-launcher",
+  "version-name": "1.0",
+  "url": ""
+}

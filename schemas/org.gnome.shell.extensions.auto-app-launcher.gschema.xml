@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.auto-app-launcher"
+          path="/org/gnome/shell/extensions/auto-app-launcher/">
+
+    <key name="launchers" type="s">
+      <default>'[]'</default>
+      <summary>Saved launchers</summary>
+      <description>JSON array of launchers. Each one has a name and a list of apps with their monitor, workspace and placement.</description>
+    </key>
+
+    <key name="reuse-open-windows" type="b">
+      <default>true</default>
+      <summary>Move windows that are already open instead of opening new ones</summary>
+      <description>If an app in a launcher already has a window open, move that window into place. Otherwise ask the app for a new window.</description>
+    </key>
+
+    <key name="placement-timeout" type="i">
+      <range min="5" max="600"/>
+      <default>60</default>
+      <summary>How long to wait for windows (seconds)</summary>
+      <description>Windows that appear later than this after launching are left where the app puts them. Slow starters like Steam may need more time.</description>
+    </key>
+
+    <key name="go-to-first-workspace" type="b">
+      <default>true</default>
+      <summary>Show the first workspace used by the launcher once its windows are placed</summary>
+    </key>
+
+    <!-- Requests from the preferences window, which runs in a separate
+         process and cannot see or move windows itself. -->
+    <key name="capture-request" type="s">
+      <default>''</default>
+      <summary>Internal: capture the open windows into a launcher</summary>
+    </key>
+
+    <key name="launch-request" type="s">
+      <default>''</default>
+      <summary>Internal: run a launcher</summary>
+    </key>
+
+    <key name="last-launcher" type="s">
+      <default>''</default>
+      <summary>Id of the launcher that ran last</summary>
+    </key>
+  </schema>
+</schemalist>
