@@ -56,6 +56,17 @@ open now.
   have one window, like Steam and Discord, are always moved, never relaunched.
 - **Several windows of one app** (e.g. two browser windows on different
   workspaces) are opened one after the other, so each one lands in the right place.
+- **Apps that start hidden in the tray** (e.g. ZapZap with "start minimized"):
+  if an app that declares a single main window (`SingleMainWindow=true` in its
+  shortcut) hasn't shown a window after 5 s, it's started again, and again after
+  another 10 s. Like **New Window** in the dock, this makes the running copy show
+  its window. Apps that can open several windows (browsers) are never started twice.
+- **Web apps** (installed from a Chromium-based browser such as Brave, Chrome,
+  Chromium, Edge or Vivaldi, Flatpak or not) are their own apps: a launcher opens
+  the web app itself, not a plain browser window. GNOME often labels their windows
+  as the browser; the extension tells them apart by the web app id in the window
+  class (`crx_<id>`, `brave-<id>-Default`) and the `--app-id=<id>` in the web
+  app's shortcut.
 - **Slow apps** (Steam updating, logging in): windows are placed if they appear within
   **Wait for windows** (default 60 s). If Steam's updater window closes and the main
   window opens later, the main window still gets placed.
@@ -96,6 +107,7 @@ Files:
 - `extension.js`: Quick Settings tile, running launchers, saving open windows
 - `prefs.js`: settings window
 - `lib/windowPlacer.js`: launching apps and placing their windows (Shell side)
+- `lib/appResolver.js`: which app a window belongs to, including web apps
 - `lib/displayInfo.js`: connected screens (Mutter D-Bus API)
 - `lib/launchers.js`: saved launcher format and storage
 
